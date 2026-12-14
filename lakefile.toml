@@ -1,0 +1,19 @@
+name = "rpc_formalization"
+version = "0.2.0"
+defaultTargets = ["RecursiveProcessCosmopsychism", "Volume2_QFT"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "RecursiveProcessCosmopsychism"
+
+[[lean_lib]]
+name = "Volume2_QFT"
