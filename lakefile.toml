@@ -1,7 +1,6 @@
 name = "rpc_formalization"
 version = "0.4.0"
-defaultTargets = ["RecursiveProcessCosmopsychism", "Volume2_QFT", "Volume2_Holonomy"]
-
+defaultTargets = ["RecursiveProcessCosmopsychism", "Volume2_QFT", "Volume2_Holonomy", "RPC_Vol3"]
 [leanOptions]
 pp.unicode.fun = true
 autoImplicit = false
@@ -20,3 +19,6 @@ name = "Volume2_QFT"
 
 [[lean_lib]]
 name = "Volume2_Holonomy"
+
+[[lean_lib]]
+name = "RPC_Vol3"
