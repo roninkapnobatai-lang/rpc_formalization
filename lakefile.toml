@@ -26,3 +26,6 @@ name = "RPC_Vol3"
 
 [[lean_lib]]
 name = "RPC_Vol4"
+
+[[lean_lib]]
+name = "RPC_Vol5"
