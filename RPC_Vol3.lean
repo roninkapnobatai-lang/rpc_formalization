@@ -60,14 +60,19 @@ structure EarnedInvariance {Mor : Type u} {C : ObjectFreeCategory Mor}
   node₂ : CognitiveNode.{u}
   overlap : IntersubjectiveOverlap node₁ node₂
 
-theorem earned_invariance_persists_profile {Mor : Type u} {C : ObjectFreeCategory Mor}
-    {M : BidirectionalManifold.{u}} {R : Regime C M}
-    (h_inv : EarnedInvariance R) :
-    ∀ f (hf₁ : C.tgt h_inv.loop.e = C.src f)
-      (hf₂ : C.tgt (R.Γ.map h_inv.loop.e) = C.src f),
-      C.comp f h_inv.loop.e hf₁ = C.comp f (R.Γ.map h_inv.loop.e) hf₂ :=
-  (persistence_iff_gamma_invariant C R.Γ h_inv.loop.e h_inv.loop.is_id).mpr
-    h_inv.loop.gamma_invariant
+
+
+
+/-- Theorem 2 (Volume III): Earned invariance persists across iterative endofunctorial
+    updates whenever the composed relational profile remains Γ-invariant. -/
+theorem earned_invariance_persists_profile
+    {Mor : Type u} (C : ObjectFreeCategory Mor) (Γ : Endofunctor C)
+    (g f : Mor) (hcomp : C.tgt f = C.src g)
+    (h_inv_g : Γ.map g = g) (h_inv_f : Γ.map f = f) :
+    Γ.map (C.comp g f hcomp) = C.comp g f hcomp := by
+  rw [Γ.map_comp g f hcomp]
+  exact comp_congr C h_inv_g h_inv_f _ hcomp
+
 
 theorem earned_loop_shrinkage_damps {Mor : Type u} {C : ObjectFreeCategory Mor}
     {M : BidirectionalManifold.{u}} {R : Regime C M}

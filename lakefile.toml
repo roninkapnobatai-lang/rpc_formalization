@@ -1,6 +1,6 @@
 name = "rpc_formalization"
 version = "0.5.0"
-defaultTargets = ["RecursiveProcessCosmopsychism", "Volume2_QFT", "Volume2_Holonomy", "RPC_Vol3", "RPC_Vol4"]
+defaultTargets = ["RecursiveProcessCosmopsychism", "Volume2_QFT", "Volume2_Holonomy", "RPC_Vol3", "RPC_Vol4", "RPC_Vol5"]
 
 [leanOptions]
 pp.unicode.fun = true
