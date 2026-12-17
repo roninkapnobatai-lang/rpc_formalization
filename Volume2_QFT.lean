@@ -157,7 +157,7 @@ structure WilsonianRGHierarchy (F : Type u → Type u)
     (F_comp : ∀ {A B C : Type u} (g : B → C) (f : A → B) (x : F A),
       F_map (g ∘ f) x = F_map g (F_map f x)) where
   manifold : BidirectionalManifold.{u}
-  coalg : ∀ k : ℤ, FCoalgebra F
+  coalg : ℤ → FCoalgebra F
   carrier_eq : ∀ k : ℤ, (coalg k).Carrier = manifold.State k
   coarseGrain : ∀ k : ℤ, CoalgebraHom F_map (coalg (k - 1)) (coalg k)
   respects_scale_order : ∀ (k : ℤ) (c : (coalg (k - 1)).Carrier),
